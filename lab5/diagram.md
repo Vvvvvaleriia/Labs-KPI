@@ -2,11 +2,7 @@
 @startuml
 top to bottom direction
 
-skinparam linetype polyline
-skinparam componentStyle uml2
 skinparam packageStyle rectangle
-skinparam shadowing false
-skinparam nodesep 35
 skinparam ranksep 45
 
 title Reservation System Architecture
@@ -67,16 +63,15 @@ package "External System" {
     component "Email Service" as EmailService
 }
 
-' Actors
-Visitor -- UI : interacts
-User -- UI : interacts
-Admin -- UI : interacts
 
-' WebUI -> API
+Visitor -- UI
+User -- UI
+Admin -- UI
+
+
 UI ..> IAPI : HTTP
 IAPI -- API
 
-' API -> Services
 API ..> IAuth
 API ..> IUser
 API ..> ITable
@@ -91,7 +86,6 @@ ITableType -- TypeSvc
 IReservation -- ReservationSvc
 IReview -- ReviewSvc
 
-' Services -> Repositories
 Auth ..> IUserRepo
 UserSvc ..> IUserRepo
 
@@ -108,7 +102,6 @@ ReservationSvc ..> IEmailRepo
 ReviewSvc ..> IReservationRepo
 ReviewSvc ..> IReviewRepo
 
-' Repositories
 IUserRepo -- UserRepository
 ITableRepo -- TableRepository
 ITypeRepo -- TypeRepository
@@ -116,7 +109,6 @@ IReservationRepo -- ReservationRepository
 IReviewRepo -- ReviewRepository
 IEmailRepo -- EmailRepository
 
-' Repositories -> Database
 UserRepository --> DB
 TableRepository --> DB
 TypeRepository --> DB
@@ -124,7 +116,6 @@ ReservationRepository --> DB
 ReviewRepository --> DB
 EmailRepository --> DB
 
-' External Integration
 ReservationSvc ..> IEmailService : sends confirmation
 IEmailService -- EmailService
 @enduml
